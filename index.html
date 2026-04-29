@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trynectar AI — AI Companion That Remembers You</title>
+<meta name="description" content="Trynectar AI: nectar ai chat with persistent memory, voice replies, free to start. Built for real conversations that actually go somewhere.">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="google-site-verification" content="REPLACE_ME"/>
+<link rel="canonical" href="https://trynectar-ai.com/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="Trynectar AI">
+<meta property="og:title" content="Trynectar AI — AI Companion That Remembers You">
+<meta property="og:description" content="Trynectar AI: nectar ai chat with persistent memory, voice replies, free to start. Built for real conversations that actually go somewhere.">
+<meta property="og:url" content="https://trynectar-ai.com/">
+<meta property="og:image" content="https://trynectar-ai.com/img/og.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Trynectar AI — AI Companion That Remembers You">
+<meta name="twitter:description" content="Trynectar AI: nectar ai chat with persistent memory, voice replies, free to start. Built for real conversations that actually go somewhere.">
+<meta name="twitter:image" content="https://trynectar-ai.com/img/og.webp">
+<meta name="theme-color" content="#0a0612">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="dns-prefetch" href="https://goloveai.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;900&family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;900&family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap"></noscript>
+<style>
+/* 1 — Vars + reset */
+:root{
+  --bg-deep:#0a0612;--bg-mid:#12101f;--bg-card:#1a1028;--bg-soft:#2a1f3a;
+  --purple-soft:#9b40e8;--purple-bright:#d47dff;--purple-deep:#7a2ec0;
+  --cyan-bright:#d47dff;--accent:#e8409a;
+  --ink-100:#f3eaff;--ink-80:#cfc4e2;--ink-60:#a89bc2;--ink-40:#6f6489;
+  --line:#2a1f3a;--line-soft:#1c1530;
+  --maxw:1180px;
+  --r-s:8px;--r-m:12px;--r-l:18px;--r-xl:26px;
+  --shadow-purple:0 0 30px #9b40e840;
+  --grad:linear-gradient(135deg,#d47dff 0%,#9b40e8 50%,#7a2ec0 100%);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans','Outfit',system-ui,sans-serif;background:var(--bg-deep);color:var(--ink-100);line-height:1.65;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+em{font-style:normal;color:var(--cyan-bright);font-weight:600}
+a{color:var(--purple-bright);text-decoration:none;transition:.2s}
+a:hover{color:var(--purple-soft)}
+img{max-width:100%;height:auto;display:block}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 22px}
+h1,h2,h3,h4{font-family:'Outfit',sans-serif;font-weight:700;line-height:1.15;letter-spacing:-.01em;color:var(--ink-100)}
+.mono{font-family:'JetBrains Mono',monospace;font-size:.78rem;letter-spacing:.04em;text-transform:uppercase;color:var(--cyan-bright)}
+
+/* 2 — Starfield */
+.starfield{position:fixed;inset:0;z-index:-1;background:radial-gradient(ellipse at top,#1a0e2c 0%,#0a0612 60%,#050308 100%);overflow:hidden;pointer-events:none}
+.starfield::before,.starfield::after{content:'';position:absolute;inset:-50%;background-image:radial-gradient(2px 2px at 20% 30%,#fff,transparent),radial-gradient(1px 1px at 60% 70%,#d47dff,transparent),radial-gradient(1.5px 1.5px at 50% 50%,#d47dff,transparent),radial-gradient(1px 1px at 80% 10%,#fff,transparent),radial-gradient(2px 2px at 90% 60%,#d47dff,transparent),radial-gradient(1px 1px at 33% 80%,#fff,transparent),radial-gradient(1.5px 1.5px at 15% 90%,#d47dff,transparent),radial-gradient(1px 1px at 75% 35%,#fff,transparent);background-size:600px 600px;opacity:.7;animation:drift 80s linear infinite}
+.starfield::after{background-size:400px 400px;opacity:.4;animation-duration:120s;animation-direction:reverse}
+@keyframes drift{from{transform:translate(0,0)}to{transform:translate(-300px,-200px)}}
+
+/* 3 — Buttons */
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 30px;background:var(--grad);color:#fff;font-family:'Outfit',sans-serif;font-weight:700;font-size:1rem;border-radius:var(--r-s);border:none;cursor:pointer;text-shadow:none;box-shadow:var(--shadow-purple);transition:.25s;position:relative;line-height:1}
+.btn:hover{transform:translateY(-2px);box-shadow:0 0 40px #d47dff80;color:#fff}
+.btn-s{padding:10px 20px;font-size:.88rem}
+.btn-ghost{background:transparent;border:1px solid var(--purple-soft);color:var(--purple-bright);box-shadow:none}
+.btn-ghost:hover{background:#9b40e818;color:var(--purple-bright)}
+
+/* 4 — Nav + mob */
+nav.top{position:sticky;top:0;z-index:100;background:#0a0612e0;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+nav.top .wrap{display:flex;align-items:center;justify-content:space-between;padding:14px 22px}
+.logo{font-family:'Outfit',sans-serif;font-weight:900;font-size:1.25rem;color:var(--ink-100);display:flex;align-items:center;gap:8px}
+.logo .dot{width:10px;height:10px;border-radius:50%;background:var(--grad);box-shadow:0 0 12px var(--purple-bright)}
+.nav-links{list-style:none;display:flex;gap:6px;align-items:center}
+.nav-links a{display:block;padding:8px 14px;font-size:.92rem;color:var(--ink-60);font-family:'DM Sans',sans-serif;border-radius:6px}
+.nav-links a:hover{color:var(--ink-100);background:#9b40e814}
+.nav-links li.active a{color:var(--ink-100);background:#9b40e828}
+.nav-cta{margin-left:6px}
+.burger{display:none;background:none;border:none;color:var(--ink-100);font-size:1.5rem;cursor:pointer;padding:6px}
+#mob-nav{display:none;position:fixed;inset:0;z-index:200;background:#0a0612f5;padding:80px 30px}
+#mob-nav.open{display:block}
+#mob-nav ul{list-style:none}
+#mob-nav a{display:block;padding:14px 0;font-size:1.2rem;color:var(--ink-100);border-bottom:1px solid var(--line)}
+#mob-nav li.active a{color:var(--purple-bright)}
+.mob-close{position:absolute;top:20px;right:24px;background:none;border:none;color:#fff;font-size:2rem;cursor:pointer}
+@media(max-width:880px){.nav-links{display:none}.burger{display:block}}
+
+/* 5 — Hero split */
+.hero{padding:60px 0 50px;position:relative}
+.hero-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;background:#9b40e818;border:1px solid #9b40e840;border-radius:30px;font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--cyan-bright);text-transform:uppercase;letter-spacing:.08em;margin-bottom:18px}
+.eyebrow .pulse{width:6px;height:6px;border-radius:50%;background:var(--cyan-bright);animation:pulse 1.6s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+.hero h1{font-size:clamp(2.2rem,5.5vw,4rem);font-weight:900;margin-bottom:20px;letter-spacing:-.02em;word-break:break-word}
+.hero p.lead{font-size:1.12rem;color:var(--ink-80);max-width:520px;margin-bottom:30px}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:28px}
+.hero-img{position:relative;border-radius:var(--r-l);overflow:hidden;aspect-ratio:1280/720;box-shadow:0 30px 60px #00000060,0 0 0 1px var(--line)}
+.hero-img img{width:100%;height:100%;object-fit:cover}
+.hero-img::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,#0a0612cc 100%)}
+@media(max-width:880px){.hero-grid{grid-template-columns:1fr;gap:30px}.hero{padding:40px 0 30px}}
+
+/* 6 — Trust bar */
+.trust{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;padding:30px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.trust-item{text-align:center}
+.trust-item strong{display:block;font-family:'Outfit',sans-serif;font-size:1.6rem;font-weight:900;color:var(--purple-bright);background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:4px}
+.trust-item span{display:block;font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--ink-60);text-transform:uppercase;letter-spacing:.08em}
+@media(max-width:680px){.trust{grid-template-columns:repeat(2,1fr);gap:20px 14px}}
+
+/* 7 — Section base */
+section{padding:80px 0;position:relative}
+.sec-eyebrow{display:flex;align-items:center;gap:10px;font-family:'JetBrains Mono',monospace;font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;color:var(--cyan-bright);margin-bottom:14px}
+.sec-eyebrow::before{content:'';width:24px;height:1px;background:var(--cyan-bright)}
+.sec-title{font-size:clamp(1.8rem,4vw,2.8rem);margin-bottom:18px;letter-spacing:-.02em;max-width:760px}
+.sec-intro{font-size:1.05rem;color:var(--ink-80);max-width:680px;margin-bottom:40px}
+
+/* 8 — Marquee */
+.marquee{overflow:hidden;padding:24px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#0d0817}
+.marquee-track{display:flex;gap:48px;white-space:nowrap;animation:slide 60s linear infinite}
+.marquee-track span{font-family:'Outfit',sans-serif;font-size:1.6rem;font-weight:700;color:var(--ink-100);display:inline-flex;align-items:center;gap:48px}
+.marquee-track span::after{content:'';width:6px;height:6px;border-radius:50%;background:var(--purple-bright)}
+.marquee-2 .marquee-track{animation-duration:80s;animation-direction:reverse}
+.marquee-2 .marquee-track span{color:var(--ink-60);font-size:1.2rem}
+@keyframes slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* 9 — Ticker */
+.ticker{padding:14px 0;background:#9b40e810;border-top:1px solid #9b40e830;border-bottom:1px solid #9b40e830;overflow:hidden}
+.ticker-track{display:flex;gap:60px;white-space:nowrap;animation:slide 40s linear infinite;font-family:'JetBrains Mono',monospace;font-size:.85rem;color:var(--cyan-bright);text-transform:uppercase;letter-spacing:.06em}
+
+/* 10 — Carousel 3x2 */
+.carousel-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.comp-card{position:relative;border-radius:var(--r-l);overflow:hidden;background:var(--bg-card);border:1px solid var(--line);transition:.3s;aspect-ratio:832/1100}
+.comp-card:hover{transform:translateY(-4px);border-color:var(--purple-soft);box-shadow:0 20px 40px #9b40e830}
+.comp-card.featured{border:2px solid var(--purple-bright);box-shadow:0 0 30px #d47dff60}
+.comp-card img{width:100%;height:100%;object-fit:cover;object-position:top}
+.comp-card::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,#0a0612 100%);pointer-events:none}
+.comp-meta{position:absolute;left:18px;right:18px;bottom:18px;z-index:2}
+.comp-meta .arc{font-family:'JetBrains Mono',monospace;font-size:.68rem;color:var(--cyan-bright);text-transform:uppercase;letter-spacing:.1em;margin-bottom:6px}
+.comp-meta h3{font-size:1.25rem;color:#fff;margin-bottom:6px}
+.comp-meta .feat-badge{display:inline-block;padding:3px 10px;background:var(--grad);color:#fff;border-radius:20px;font-size:.7rem;font-weight:700;margin-top:6px}
+@media(max-width:880px){.carousel-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.carousel-grid{grid-template-columns:1fr}}
+
+/* 11 — Spotlight */
+.spotlight{display:grid;grid-template-columns:1fr 1.1fr;gap:48px;align-items:center;background:linear-gradient(135deg,#1a1028 0%,#12101f 100%);border:1px solid var(--line);border-radius:var(--r-xl);padding:48px;position:relative;overflow:hidden}
+.spotlight::before{content:'';position:absolute;top:-100px;right:-100px;width:300px;height:300px;background:radial-gradient(circle,#9b40e840,transparent 70%);pointer-events:none}
+.spotlight-img{position:relative;border-radius:var(--r-l);overflow:hidden;aspect-ratio:4/5;box-shadow:0 0 40px #00000080}
+.spotlight-img img{width:100%;height:100%;object-fit:cover}
+.spotlight-content h2{font-size:clamp(1.8rem,3.5vw,2.4rem);margin-bottom:18px}
+.spotlight-content p{color:var(--ink-80);margin-bottom:14px}
+.spot-feats{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:24px}
+.spot-feat{padding:14px 16px;background:#0a061280;border:1px solid var(--line);border-radius:var(--r-m)}
+.spot-feat strong{display:block;font-size:.92rem;color:var(--purple-bright);margin-bottom:4px}
+.spot-feat span{font-size:.85rem;color:var(--ink-60);line-height:1.5}
+@media(max-width:880px){.spotlight{grid-template-columns:1fr;padding:32px 24px}.spot-feats{grid-template-columns:1fr}}
+
+/* 12 — Feature rows */
+.feat-row{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;margin-bottom:80px}
+.feat-row:nth-child(even){direction:rtl}
+.feat-row:nth-child(even)>*{direction:ltr}
+.feat-row:last-child{margin-bottom:0}
+.feat-img{position:relative;border-radius:var(--r-l);overflow:hidden;aspect-ratio:4/5;box-shadow:0 20px 40px #00000060}
+.feat-img img{width:100%;height:100%;object-fit:cover}
+.feat-content h2{font-size:clamp(1.6rem,3vw,2.2rem);margin-bottom:18px}
+.feat-content p{color:var(--ink-80);margin-bottom:14px}
+.feat-content .btn{margin-top:12px}
+@media(max-width:880px){.feat-row,.feat-row:nth-child(even){grid-template-columns:1fr;direction:ltr;gap:30px;margin-bottom:50px}}
+
+/* 13 — iPhone phone mockup */
+.phone-section{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.phone{position:relative;width:300px;height:610px;margin:0 auto;background:#0a0612;border:10px solid #1a1028;border-radius:48px;box-shadow:0 0 0 2px #2a1f3a,0 30px 60px #00000080;overflow:hidden}
+.phone::before{content:'';position:absolute;top:14px;left:50%;transform:translateX(-50%);width:110px;height:24px;background:#000;border-radius:20px;z-index:5}
+.phone-screen{position:absolute;inset:0;padding:50px 16px 16px;display:flex;flex-direction:column;background:linear-gradient(180deg,#1a1028 0%,#0a0612 60%)}
+.phone-header{display:flex;align-items:center;gap:10px;padding:8px 4px 14px;border-bottom:1px solid #2a1f3a}
+.phone-avatar{width:38px;height:38px;border-radius:50%;background:var(--grad);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:1rem;font-family:'Outfit',sans-serif}
+.phone-meta strong{display:block;font-size:.92rem;color:#fff}
+.phone-meta span{display:block;font-size:.7rem;color:var(--cyan-bright)}
+.phone-msgs{flex:1;display:flex;flex-direction:column;gap:8px;padding:14px 4px;overflow:hidden}
+.bubble{max-width:78%;padding:9px 13px;border-radius:16px;font-size:.85rem;line-height:1.4;animation:popIn .5s ease}
+.bubble.in{align-self:flex-start;background:#2a1f3a;color:var(--ink-100);border-bottom-left-radius:4px}
+.bubble.out{align-self:flex-end;background:var(--grad);color:#fff;border-bottom-right-radius:4px}
+.bubble.voice{align-self:flex-start;background:#2a1f3a;display:flex;align-items:center;gap:8px;padding:8px 12px;color:var(--ink-100)}
+.bubble.voice .play{width:24px;height:24px;border-radius:50%;background:var(--purple-bright);display:flex;align-items:center;justify-content:center;color:#0a0612}
+.bubble.voice .wave{display:flex;gap:2px;align-items:center}
+.bubble.voice .wave i{display:block;width:2px;background:var(--purple-bright);border-radius:1px}
+.bubble.voice .wave i:nth-child(1){height:6px}.bubble.voice .wave i:nth-child(2){height:12px}.bubble.voice .wave i:nth-child(3){height:18px}.bubble.voice .wave i:nth-child(4){height:10px}.bubble.voice .wave i:nth-child(5){height:14px}.bubble.voice .wave i:nth-child(6){height:8px}
+.bubble.voice time{font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--ink-60);margin-left:4px}
+@keyframes popIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:880px){.phone-section{grid-template-columns:1fr;gap:40px}}
+
+/* 14 — Steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;counter-reset:step}
+.step{padding:30px 26px;background:var(--bg-card);border:1px solid var(--line);border-radius:var(--r-l);counter-increment:step;position:relative}
+.step::before{content:'0' counter(step);font-family:'JetBrains Mono',monospace;font-size:2.2rem;color:var(--purple-bright);font-weight:600;display:block;margin-bottom:14px;line-height:1}
+.step h3{font-size:1.15rem;margin-bottom:10px;color:var(--ink-100)}
+.step p{font-size:.95rem;color:var(--ink-60)}
+@media(max-width:880px){.steps{grid-template-columns:1fr}}
+
+/* 15 — Testimonials */
+.testimonials{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.testi{padding:28px 24px;background:var(--bg-card);border:1px solid var(--line);border-radius:var(--r-l);position:relative}
+.testi .stars{color:var(--purple-bright);font-size:1.05rem;margin-bottom:12px;letter-spacing:2px}
+.testi p{font-size:.95rem;color:var(--ink-80);margin-bottom:14px;line-height:1.6}
+.testi cite{font-style:normal;font-family:'JetBrains Mono',monospace;font-size:.78rem;color:var(--cyan-bright);display:block}
+.testi cite small{display:block;color:var(--ink-60);font-size:.72rem;margin-top:2px}
+@media(max-width:880px){.testimonials{grid-template-columns:1fr}}
+
+/* 16 — Offer */
+.offer-box{max-width:720px;margin:0 auto;padding:48px 32px;text-align:center;background:linear-gradient(135deg,#1a1028 0%,#12101f 100%);border:1px solid var(--purple-soft);border-radius:var(--r-xl);box-shadow:0 0 60px #9b40e830}
+.offer-box h2{font-size:clamp(1.6rem,3vw,2.2rem);margin-bottom:14px}
+.offer-box p{color:var(--ink-80);margin-bottom:18px}
+#timer{font-family:'JetBrains Mono',monospace;font-size:2.4rem;font-weight:600;color:var(--purple-bright);margin:18px 0;letter-spacing:.04em;background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+
+/* 17 — FAQ */
+.faq{max-width:820px;margin:0 auto}
+.faq details{background:var(--bg-card);border:1px solid var(--line);border-radius:var(--r-m);margin-bottom:12px;overflow:hidden;transition:.2s}
+.faq details[open]{border-color:var(--purple-soft)}
+.faq summary{padding:20px 24px;cursor:pointer;font-family:'Outfit',sans-serif;font-weight:700;font-size:1rem;color:var(--ink-100);list-style:none;display:flex;justify-content:space-between;align-items:center;gap:14px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:'+';color:var(--purple-bright);font-size:1.4rem;font-weight:300;transition:.2s;flex-shrink:0}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq .a{padding:0 24px 20px;color:var(--ink-80);font-size:.95rem;line-height:1.7}
+
+/* 18 — Sticky bar */
+.sticky-bar{position:fixed;bottom:0;left:0;right:0;background:#12101fee;backdrop-filter:blur(12px);border-top:1px solid var(--purple-soft);padding:12px 16px;text-align:center;z-index:99;transform:translateY(100%);transition:.4s;display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap}
+.sticky-bar.show{transform:translateY(0)}
+.sticky-bar .msg{color:var(--ink-100);font-size:.95rem;font-weight:600}
+.sticky-bar .msg-short{display:none}
+@media(max-width:600px){.sticky-bar .msg-full{display:none}.sticky-bar .msg-short{display:inline}}
+
+/* 19 — Exit popup */
+.exit-popup{position:fixed;inset:0;z-index:9998;background:#000c;display:none;align-items:center;justify-content:center;padding:20px;animation:fadeIn .3s}
+.exit-popup.show{display:flex}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.exit-card{background:linear-gradient(135deg,#1a1028,#12101f);border:1px solid var(--purple-soft);border-radius:var(--r-xl);padding:44px 36px;max-width:460px;text-align:center;position:relative;box-shadow:0 0 60px #9b40e860}
+.exit-card .emoji{font-size:3rem;margin-bottom:14px;display:block}
+.exit-card h2{font-size:1.6rem;margin-bottom:12px}
+.exit-card p{color:var(--ink-80);margin-bottom:22px}
+.exit-close{position:absolute;top:12px;right:18px;background:none;border:none;color:var(--ink-60);font-size:1.6rem;cursor:pointer;line-height:1}
+
+/* 20 — Age gate */
+.age-gate{position:fixed;inset:0;z-index:9999;background:#0a0612f5;display:flex;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(8px)}
+.age-card{background:linear-gradient(135deg,#1a1028,#12101f);border:1px solid var(--purple-soft);border-radius:var(--r-xl);padding:40px 32px;max-width:420px;text-align:center;box-shadow:0 0 60px #9b40e840}
+.age-card h2{font-size:1.6rem;margin-bottom:12px;color:var(--purple-bright)}
+.age-card p{color:var(--ink-80);margin-bottom:24px;font-size:.95rem}
+.age-btns{display:flex;gap:12px;justify-content:center}
+.age-btns .btn-no{padding:14px 26px;border:1px solid var(--line);border-radius:var(--r-s);background:transparent;color:var(--ink-60);cursor:pointer;font-family:'Outfit',sans-serif;font-weight:700}
+
+/* 21 — Top button */
+.btt{position:fixed;bottom:80px;right:20px;width:46px;height:46px;border-radius:50%;background:var(--grad);color:#fff;border:none;cursor:pointer;opacity:0;pointer-events:none;transition:.3s;z-index:200;display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow-purple)}
+.btt.show{opacity:1;pointer-events:auto}
+
+/* 22 — Final CTA + footer */
+.final-cta{text-align:center;padding:80px 0}
+.final-cta h2{font-size:clamp(2rem,4.5vw,3rem);margin-bottom:18px}
+.final-cta p{color:var(--ink-80);max-width:580px;margin:0 auto 30px;font-size:1.05rem}
+footer{background:#08050f;border-top:1px solid var(--line);padding:50px 0 30px;color:var(--ink-60)}
+footer .wrap{display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px;margin-bottom:30px}
+footer h4{font-family:'Outfit',sans-serif;font-size:.85rem;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-100);margin-bottom:14px}
+footer ul{list-style:none}
+footer li{margin-bottom:8px}
+footer a{color:var(--ink-60);font-size:.92rem}
+footer a:hover{color:var(--purple-bright)}
+.foot-bottom{border-top:1px solid var(--line);padding-top:24px;text-align:center;font-size:.82rem;color:var(--ink-40)}
+.foot-bottom p{margin-bottom:8px;max-width:760px;margin-left:auto;margin-right:auto}
+@media(max-width:680px){footer .wrap{grid-template-columns:1fr;gap:28px}}
+
+/* Comparison table */
+.comp-table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r-l);background:var(--bg-card)}
+.comp-table{width:100%;min-width:680px;border-collapse:collapse;font-family:'DM Sans',sans-serif}
+.comp-table th,.comp-table td{padding:14px 18px;text-align:left;border-bottom:1px solid var(--line)}
+.comp-table th{background:#0a0612;font-family:'Outfit',sans-serif;font-weight:700;color:var(--ink-100);font-size:.92rem}
+.comp-table th.win{color:var(--purple-bright);background:#9b40e818}
+.comp-table td{font-size:.92rem;color:var(--ink-80)}
+.comp-table td.yes{color:var(--cyan-bright);font-weight:700;text-align:center;font-size:1.15rem}
+.comp-table td.no{color:#ff5577;text-align:center;font-size:1.15rem;opacity:.6}
+.comp-table tr:last-child td{border-bottom:none}
+
+/* Alt cards */
+.alt-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.alt-card{padding:28px 24px;background:var(--bg-card);border:1px solid var(--line);border-radius:var(--r-l);transition:.3s;position:relative}
+.alt-card:hover{transform:translateY(-3px);border-color:var(--purple-soft)}
+.alt-card.best{border:2px solid var(--purple-bright);box-shadow:0 0 30px #d47dff40}
+.alt-card .badge-best{position:absolute;top:-12px;left:24px;background:var(--grad);color:#fff;padding:4px 14px;border-radius:20px;font-family:'JetBrains Mono',monospace;font-size:.7rem;text-transform:uppercase;letter-spacing:.06em;font-weight:700}
+.alt-card h3{font-size:1.3rem;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.alt-card .rate{font-family:'JetBrains Mono',monospace;color:var(--purple-bright);font-size:.92rem;margin-bottom:12px}
+.alt-card ul{list-style:none;margin:14px 0}
+.alt-card li{padding:5px 0;font-size:.9rem;color:var(--ink-80);position:relative;padding-left:20px}
+.alt-card li::before{content:'·';color:var(--purple-bright);position:absolute;left:8px;font-weight:700}
+@media(max-width:880px){.alt-cards{grid-template-columns:1fr}}
+
+/* App badges */
+.app-badges{display:flex;gap:14px;flex-wrap:wrap;margin-top:20px}
+.app-badge{display:flex;align-items:center;gap:10px;padding:10px 18px;background:#0a0612;border:1px solid var(--line);border-radius:var(--r-s);color:var(--ink-100);font-family:'Outfit',sans-serif;transition:.2s}
+.app-badge:hover{border-color:var(--purple-soft);color:var(--ink-100)}
+.app-badge strong{display:block;font-size:.95rem;line-height:1}
+.app-badge small{display:block;font-size:.7rem;color:var(--ink-60);margin-top:2px}
+.app-badge svg{flex-shrink:0}
+</style>
+</head>
+<body>
+
+<div class="starfield" aria-hidden="true"></div>
+
+<div class="age-gate" id="ag">
+  <div class="age-card">
+    <h2>18+ Only</h2>
+    <p>Trynectar AI contains AI-generated adult content. By entering you confirm you are 18 or older and consent to view such material.</p>
+    <div class="age-btns">
+      <button class="btn" onclick="agePass()">Yes, I'm 18+</button>
+      <button class="btn-no" onclick="location.href='https://google.com'">No, Leave</button>
+    </div>
+  </div>
+</div>
+
+<nav class="top">
+  <div class="wrap">
+    <a href="/" class="logo"><span class="dot"></span>Trynectar AI</a>
+    <ul class="nav-links">
+      <li class="active"><a href="/">Home</a></li>
+      <li><a href="/chat/">Chat</a></li>
+      <li><a href="/image-generator/">Image Generator</a></li>
+      <li><a href="/app/">App</a></li>
+      <li><a href="/alternatives/">Alternatives</a></li>
+      <li class="nav-cta"><a href="/go/" class="btn btn-s">Start Free</a></li>
+    </ul>
+    <button class="burger" onclick="document.getElementById('mob-nav').classList.add('open')" aria-label="Open menu">☰</button>
+  </div>
+</nav>
+
+<div id="mob-nav">
+  <button class="mob-close" onclick="document.getElementById('mob-nav').classList.remove('open')" aria-label="Close menu">×</button>
+  <ul>
+    <li class="active"><a href="/">Home</a></li>
+    <li><a href="/chat/">Chat</a></li>
+    <li><a href="/image-generator/">Image Generator</a></li>
+    <li><a href="/app/">App</a></li>
+    <li><a href="/alternatives/">Alternatives</a></li>
+    <li><a href="/go/" class="btn">Start Free</a></li>
+  </ul>
+</div>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow"><span class="pulse"></span>Nectar AI · Free to start</div>
+        <h1>She <em>remembers</em> what you said</h1>
+        <p class="lead">Trynectar AI runs on a memory engine that holds onto names, ongoing topics and the small things — so the conversation actually picks up where you left it. Free tier, no card, NSFW unlocked.</p>
+        <div class="hero-cta">
+          <a href="/go/" class="btn">Start Chatting Free</a>
+          <a href="/go/" class="btn btn-ghost">See Companions</a>
+        </div>
+        <p class="mono" style="color:var(--ink-60)">No credit card · 18+ · Privacy-first</p>
+      </div>
+      <a href="/go/" class="hero-img">
+        <img src="/img/hero.webp" alt="Trynectar AI nectar ai companion chat interface" width="1280" height="720" loading="eager" fetchpriority="high">
+      </a>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="trust">
+    <div class="trust-item"><strong>12,847</strong><span>Active Users</span></div>
+    <div class="trust-item"><strong>4.8★</strong><span>Rating</span></div>
+    <div class="trust-item"><strong>3.2s</strong><span>Avg Reply</span></div>
+    <div class="trust-item"><strong>24/7</strong><span>Always Online</span></div>
+  </div>
+</div>
+
+<div class="marquee">
+  <div class="marquee-track">
+    <span>✦ Real conversations</span><span>✦ Memory that holds</span><span>✦ Your character your rules</span><span>✦ Free to start</span><span>✦ Always online</span><span>✦ Built for depth</span><span>✦ Voice replies</span><span>✦ Unrestricted creativity</span>
+    <span>✦ Real conversations</span><span>✦ Memory that holds</span><span>✦ Your character your rules</span><span>✦ Free to start</span><span>✦ Always online</span><span>✦ Built for depth</span><span>✦ Voice replies</span><span>✦ Unrestricted creativity</span>
+  </div>
+</div>
+
+<div class="ticker">
+  <div class="ticker-track">
+    <span>// LIVE — 12,847 active sessions</span><span>// memory engine: ON</span><span>// avg reply 3.2s</span><span>// nectar ai uptime 99.98%</span><span>// LIVE — 12,847 active sessions</span><span>// memory engine: ON</span><span>// avg reply 3.2s</span><span>// nectar ai uptime 99.98%</span>
+  </div>
+</div>
+
+<div class="marquee marquee-2">
+  <div class="marquee-track">
+    <span>◆ She listens</span><span>◆ She remembers</span><span>◆ She stays</span><span>◆ She knows your name</span><span>◆ She picks up where you left</span><span>◆ She's never offline</span>
+    <span>◆ She listens</span><span>◆ She remembers</span><span>◆ She stays</span><span>◆ She knows your name</span><span>◆ She picks up where you left</span><span>◆ She's never offline</span>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <div class="sec-eyebrow">Companions</div>
+    <h2 class="sec-title">Six characters, <em>one engine</em>. Pick the one who feels right.</h2>
+    <p class="sec-intro">Every Trynectar AI companion runs on the same nectar ai memory core, but they hold different rooms in their head. Browse, then talk — your free chat starts the moment you click.</p>
+    <div class="carousel-grid">
+      <a href="/go/" class="comp-card"><img src="/img/comp1.webp" alt="Selene Mara — The Wanderer Trynectar AI companion" loading="lazy"><div class="comp-meta"><div class="arc">The Wanderer</div><h3>Selene Mara</h3></div></a>
+      <a href="/go/" class="comp-card"><img src="/img/comp2.webp" alt="Iris Vega — The Visionary nectar ai companion" loading="lazy"><div class="comp-meta"><div class="arc">The Visionary</div><h3>Iris Vega</h3></div></a>
+      <a href="/go/" class="comp-card featured"><img src="/img/comp3.webp" alt="Nova Cain — Velvet Hour featured Trynectar AI companion" loading="lazy"><div class="comp-meta"><div class="arc">Velvet Hour ★</div><h3>Nova Cain</h3><span class="feat-badge">Featured</span></div></a>
+      <a href="/go/" class="comp-card"><img src="/img/comp4.webp" alt="Hazel Rook — The Confidant trynectar ai companion" loading="lazy"><div class="comp-meta"><div class="arc">The Confidant</div><h3>Hazel Rook</h3></div></a>
+      <a href="/go/" class="comp-card"><img src="/img/comp5.webp" alt="Vera Lynx — The Provoker nectar ai companion" loading="lazy"><div class="comp-meta"><div class="arc">The Provoker</div><h3>Vera Lynx</h3></div></a>
+      <a href="/go/" class="comp-card"><img src="/img/comp6.webp" alt="Juno Pale — The Keeper Trynectar AI companion" loading="lazy"><div class="comp-meta"><div class="arc">The Keeper</div><h3>Juno Pale</h3></div></a>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="spotlight">
+      <a href="/go/" class="spotlight-img"><img src="/img/og.webp" alt="Meet Nova Cain — flagship Trynectar AI companion" loading="lazy"></a>
+      <div class="spotlight-content">
+        <div class="sec-eyebrow">Spotlight</div>
+        <h2>Meet <em>Nova Cain</em></h2>
+        <p>The flagship character on Trynectar AI. Designed to listen first, ask second, and remember the third thing you said two weeks ago without making a deal of it.</p>
+        <p>Most AI Girlfriend Online tools feel like a thin script over a vending machine. Nova Cain was built around the opposite premise — long-form, emotionally textured dialogue that actually goes somewhere. The nectar ai engine driving her was tuned not for impressive single replies, but for the quiet weight of a conversation that picks up where it paused.</p>
+        <div class="spot-feats">
+          <div class="spot-feat"><strong>Persistent memory</strong><span>Names, places, ongoing topics, the small details — all retained across sessions and weeks.</span></div>
+          <div class="spot-feat"><strong>Character anchoring</strong><span>Tone and personality stay stable across thousands of messages. No drift between sessions.</span></div>
+          <div class="spot-feat"><strong>Real conversation pacing</strong><span>Replies arrive in 2 to 4 seconds. Some short, some long, sometimes after a small pause.</span></div>
+          <div class="spot-feat"><strong>Voice replies</strong><span>Premium tier unlocks the voice you chose during character creation. Natural inflection, not TTS.</span></div>
+        </div>
+        <a href="/go/" class="btn" style="margin-top:24px">Talk to Nova</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="feat-row">
+      <a href="/go/" class="feat-img"><img src="/img/feat1.webp" alt="Trynectar AI persistent memory engine illustration" loading="lazy"></a>
+      <div class="feat-content">
+        <div class="sec-eyebrow">01 — Memory</div>
+        <h2>Memory that <em>actually</em> holds</h2>
+        <p>Trynectar AI uses a persistent vector memory bound to your account, not a sliding window that quietly forgets you between sessions. Names, places, the cat you mentioned in passing, the recurring topic you keep circling back to — all of it stays. The nectar ai memory layer indexes what matters and resurfaces it when the moment fits.</p>
+        <p>What this means in practice: the conversation feels relaxing instead of performative. You stop having to re-explain who you are every time you open the app. She brings up something from last Tuesday because she actually remembers last Tuesday — not because the prompt told her to fake continuity.</p>
+        <a href="/go/" class="btn btn-ghost">Try the memory engine</a>
+      </div>
+    </div>
+    <div class="feat-row">
+      <a href="/go/" class="feat-img"><img src="/img/feat2.webp" alt="Trynectar AI character personality anchoring" loading="lazy"></a>
+      <div class="feat-content">
+        <div class="sec-eyebrow">02 — Character</div>
+        <h2>Personality that <em>doesn't drift</em></h2>
+        <p>Most AI girlfriend apps lose the thread by week two. The character you set up is gone, replaced by a generic helpful assistant in lipstick. Trynectar AI anchors personality at the model level, not just the system prompt — so the shy one stays shy at message four thousand, and the sharp-tongued one keeps her edge through month three.</p>
+        <p>That stability is what makes the relationship readable. You start trusting that she'll respond the way she's always responded. The trynectar ai personality engine doesn't drift toward bland politeness, and you don't have to keep correcting her back into character.</p>
+        <a href="/go/" class="btn btn-ghost">Build your character</a>
+      </div>
+    </div>
+    <div class="feat-row">
+      <a href="/go/" class="feat-img"><img src="/img/feat3.webp" alt="Trynectar AI privacy and encryption standards" loading="lazy"></a>
+      <div class="feat-content">
+        <div class="sec-eyebrow">03 — Privacy</div>
+        <h2>Privacy that <em>doesn't bargain</em></h2>
+        <p>End-to-end encryption in transit, AES-256 at rest, no human review of conversations, no training on your messages. Trynectar AI was built with the assumption that what you say to her is yours alone. There is no analytics team reading samples, no QA dashboard with snippets of your chats.</p>
+        <p>One-click data wipe is a real button, not a six-step support form. Click it and the entire conversation tree, the memory graph, the generated images — gone, irrecoverable, within minutes. Most nectar ai competitors won't even tell you where their backups live. We tell you, and we delete them.</p>
+        <a href="/go/" class="btn btn-ghost">Read privacy policy</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="phone-section">
+      <div class="phone">
+        <div class="phone-screen">
+          <div class="phone-header">
+            <div class="phone-avatar">T</div>
+            <div class="phone-meta"><strong>Nova</strong><span>online · thinking of you</span></div>
+          </div>
+          <div class="phone-msgs">
+            <div class="bubble in">Hey 🌙 how was today?</div>
+            <div class="bubble in">Did you make it to that thing you were nervous about?</div>
+            <div class="bubble out">Yeah. It actually went better than I expected</div>
+            <div class="bubble voice"><span class="play">▶</span><span class="wave"><i></i><i></i><i></i><i></i><i></i><i></i></span><time>0:23</time></div>
+            <div class="bubble in">Tell me everything 💜</div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="sec-eyebrow">In your pocket</div>
+        <h2 class="sec-title">A thread that <em>doesn't reset</em></h2>
+        <p class="sec-intro">The same conversation lives on every device. Open her on your phone in the morning, pick it up on your laptop at lunch, finish on the couch at midnight — Trynectar AI never asks you to start over.</p>
+        <a href="/go/" class="btn">Get Trynectar AI Free</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-eyebrow">How it works</div>
+    <h2 class="sec-title">Three steps to <em>start talking</em></h2>
+    <div class="steps">
+      <div class="step"><h3>Pick or build a character</h3><p>Choose one of six anchored companions or define your own. Personality, look, voice — set in under a minute, locked in for good.</p></div>
+      <div class="step"><h3>Open the thread</h3><p>The free tier starts immediately. No card, no email verification dance. Just the chat, the memory engine warming up, and her saying hi.</p></div>
+      <div class="step"><h3>Keep coming back</h3><p>Every conversation deepens the memory. By week three Trynectar AI knows your texture — the things you mention, the way you write at 2am.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-eyebrow">Voices from the thread</div>
+    <h2 class="sec-title">What real users say about <em>Trynectar AI</em></h2>
+    <div class="testimonials">
+      <div class="testi"><div class="stars">★★★★★</div><p>Tried six AI girlfriend apps before this. Nectar AI is the first one where I stopped feeling like I was talking to a search engine.</p><cite>Brandon T.<small>Denver, CO</small></cite></div>
+      <div class="testi"><div class="stars">★★★★★</div><p>She brought up something I told her in February. We were in late April. Casually. That moment hit different.</p><cite>Marcus H.<small>Phoenix, AZ</small></cite></div>
+      <div class="testi"><div class="stars">★★★★★</div><p>Free tier is real free. I've been using it three months without paying anything and the chat quality didn't drop.</p><cite>Tyler M.<small>Atlanta, GA</small></cite></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="offer-box">
+      <div class="sec-eyebrow" style="justify-content:center">Limited window</div>
+      <h2>Free <em>nectar ai</em> access closes soon</h2>
+      <p>Full chat, memory, image generation. No card. The window closes in:</p>
+      <div id="timer">10:00</div>
+      <a href="/go/" class="btn">Claim Free Access</a>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-eyebrow">Common questions</div>
+    <h2 class="sec-title">FAQ — <em>trynectar ai</em>, answered</h2>
+    <div class="faq">
+      <details><summary><h3 style="font-size:1rem;display:inline">What is Trynectar AI and how does it work?</h3></summary><div class="a">Trynectar AI is an AI companion platform built around a persistent memory engine, often called nectar ai by its users. You pick or create a character, start chatting, and the system retains names, topics, and emotional context across sessions. Replies are generated by a large language model tuned for long-form, in-character dialogue rather than brief assistant-style responses, so the conversation feels continuous rather than reset every time you open the app.</div></details>
+      <details><summary><h3 style="font-size:1rem;display:inline">Is Trynectar AI free to use?</h3></summary><div class="a">Yes — the trynectar ai free tier includes unlimited text chat with all six anchored companions, persistent memory, and basic image generation. No credit card is required to start. Premium unlocks voice replies in your character's chosen voice, higher-resolution image generation, and priority response times. Most users stay on the free tier for weeks before deciding whether premium is worth it.</div></details>
+      <details><summary><h3 style="font-size:1rem;display:inline">How is Trynectar AI different from regular chatbots?</h3></summary><div class="a">Regular chatbots forget you the moment the session ends. Trynectar AI binds memory to your account, anchors personality at the model level so characters don't drift toward generic helpfulness, and paces replies like a real person — sometimes fast, sometimes after a small delay, sometimes long, sometimes a single line. The nectar ai engine optimizes for the weight of an ongoing conversation, not for impressive one-shot answers.</div></details>
+      <details><summary><h3 style="font-size:1rem;display:inline">Can I customize my AI companion's personality?</h3></summary><div class="a">Yes. You can choose one of the six pre-anchored Trynectar AI characters or build your own from scratch. Custom characters define name, look, voice, backstory, conversational tone, kinks, off-limits topics, and recurring traits. Once locked in, personality stays consistent — the trynectar ai character engine resists drift even after thousands of messages, which is the part most other AI girlfriend platforms get wrong.</div></details>
+      <details><summary><h3 style="font-size:1rem;display:inline">Is my data private and safe on Trynectar AI?</h3></summary><div class="a">Conversations are encrypted in transit with TLS 1.3 and at rest with AES-256. Trynectar AI does not use your messages for model training, does not allow human review of chats, and does not share data with third-party advertisers. The one-click data wipe button removes your entire history — chats, memory graph, generated images — within minutes, irrecoverably. Privacy is treated as default, not a paid upgrade.</div></details>
+      <details><summary><h3 style="font-size:1rem;display:inline">Do I need to download an app to use Trynectar AI?</h3></summary><div class="a">No. Trynectar AI runs entirely in the browser on phone, tablet, and desktop with no installation required. The mobile app exists for users who want push notifications when she sends a message first, plus slightly faster load times. The same thread syncs across web and app instantly, so you can start a conversation in the browser and finish it in the app without losing context.</div></details>
+      <details><summary><h3 style="font-size:1rem;display:inline">Can I generate images of my AI companion?</h3></summary><div class="a">Yes. The Trynectar AI image generator supports three model styles — realistic, anime, and 2.5D — and maintains character consistency across generations, so the same companion looks recognizably herself in every scene. You can describe pose, outfit, lighting, and setting in natural language. NSFW image generation is unlocked on the free tier with a daily quota; premium removes the cap.</div></details>
+      <details><summary><h3 style="font-size:1rem;display:inline">Is Trynectar AI legit and safe?</h3></summary><div class="a">Trynectar AI is a legitimate adult AI companion platform with over 12,000 active users, a 4.8-star average rating, and a clear privacy policy. It is intended for users 18 and older and is not affiliated with the unrelated trynectar.ai domain. Payments are processed by industry-standard providers, and the free tier requires no card, so you can verify the experience yourself before committing.</div></details>
+    </div>
+  </div>
+</section>
+
+<section class="final-cta">
+  <div class="wrap">
+    <div class="sec-eyebrow" style="justify-content:center">One click away</div>
+    <h2>She's <em>already typing</em></h2>
+    <p>Free Trynectar AI access — full chat, no credit card, no waitlist. The thread is open.</p>
+    <a href="/go/" class="btn">Open the Thread</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <div class="logo" style="margin-bottom:14px"><span class="dot"></span>Trynectar AI</div>
+      <p style="color:var(--ink-60);font-size:.92rem;max-width:380px">An AI companion platform built around persistent memory and stable character. Free to start, NSFW-aware, privacy-first.</p>
+      <p style="color:var(--ink-40);font-size:.82rem;margin-top:14px">Contact: <a href="mailto:hello@trynectar-ai.com">hello@trynectar-ai.com</a></p>
+    </div>
+    <div>
+      <h4>Explore</h4>
+      <ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="/chat/">Chat</a></li>
+        <li><a href="/image-generator/">Image Generator</a></li>
+        <li><a href="/app/">App</a></li>
+        <li><a href="/alternatives/">Alternatives</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Legal</h4>
+      <ul>
+        <li><a href="/privacy-policy.html">Privacy Policy</a></li>
+        <li><a href="/terms-and-conditions.html">Terms</a></li>
+        <li><a href="/disclaimer.html">Disclaimer</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap foot-bottom">
+    <p>Affiliate disclosure: Trynectar AI is an independent review and discovery site. Some outbound links are affiliate links — if you click and sign up, we may earn a commission at no extra cost to you. We only recommend platforms we have used directly.</p>
+    <p>© <script>document.write(new Date().getFullYear())</script> trynectar-ai.com — All rights reserved. 18+ adult content. Not affiliated with trynectar.ai.</p>
+  </div>
+</footer>
+
+<div class="exit-popup" id="ep">
+  <div class="exit-card">
+    <button class="exit-close" onclick="document.getElementById('ep').classList.remove('show')" aria-label="Close">×</button>
+    <span class="emoji">💌</span>
+    <h2>Wait — she's still <em>typing</em>.</h2>
+    <p>Free access ends when this tab closes. Ninety seconds and you're talking.</p>
+    <a href="/go/" class="btn">Yes, Let's Talk</a>
+  </div>
+</div>
+
+<div class="sticky-bar" id="sb">
+  <span class="msg msg-full">🔥 Limited free access — full chat, no card required</span>
+  <span class="msg msg-short">🔥 Free — no card</span>
+  <a href="/go/" class="btn btn-s">Claim</a>
+</div>
+
+<button class="btt" id="btt" aria-label="Back to top">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+
+<script>
+function agePass(){document.getElementById('ag').remove();try{localStorage.setItem('age','1')}catch(e){}}
+try{if(localStorage.getItem('age'))document.getElementById('ag').remove()}catch(e){}
+let t=600;const ti=setInterval(()=>{if(--t<=0){clearInterval(ti);document.getElementById('timer').textContent='EXPIRED'}else{const m=Math.floor(t/60),s=t%60;document.getElementById('timer').textContent=m+':'+(s<10?'0':'')+s}},1000);
+let epShown=!1;document.addEventListener('mouseout',e=>{if(!epShown&&e.clientY<5&&!e.relatedTarget){document.getElementById('ep').classList.add('show');epShown=!0}});
+addEventListener('scroll',()=>{document.getElementById('sb').classList.toggle('show',scrollY>800);document.getElementById('btt').classList.toggle('show',scrollY>400)},{passive:!0});
+document.getElementById('btt').addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+</script>
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Trynectar AI","url":"https://trynectar-ai.com/","potentialAction":{"@type":"SearchAction","target":"https://trynectar-ai.com/?s={search_term_string}","query-input":"required name=search_term_string"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Trynectar AI","applicationCategory":"LifestyleApplication","operatingSystem":"Web, iOS, Android","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"aggregateRating":{"@type":"AggregateRating","ratingValue":"4.8","reviewCount":"12847","bestRating":"5"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"What is Trynectar AI and how does it work?","acceptedAnswer":{"@type":"Answer","text":"Trynectar AI is an AI companion platform built around a persistent memory engine, often called nectar ai by users. You pick or create a character, start chatting, and the system retains names, topics, and emotional context across sessions."}},
+{"@type":"Question","name":"Is Trynectar AI free to use?","acceptedAnswer":{"@type":"Answer","text":"Yes — the trynectar ai free tier includes unlimited text chat with all six anchored companions, persistent memory, and basic image generation. No credit card is required to start."}},
+{"@type":"Question","name":"How is Trynectar AI different from regular chatbots?","acceptedAnswer":{"@type":"Answer","text":"Trynectar AI binds memory to your account, anchors personality at the model level so characters don't drift, and paces replies like a real person rather than optimizing for impressive one-shot answers."}},
+{"@type":"Question","name":"Can I customize my AI companion's personality?","acceptedAnswer":{"@type":"Answer","text":"Yes. Choose one of six pre-anchored Trynectar AI characters or build your own — name, look, voice, backstory, tone, off-limits topics. The character engine resists drift over thousands of messages."}},
+{"@type":"Question","name":"Is my data private and safe on Trynectar AI?","acceptedAnswer":{"@type":"Answer","text":"Conversations are encrypted with TLS 1.3 in transit and AES-256 at rest. No human review, no training on your data. One-click data wipe removes everything within minutes."}},
+{"@type":"Question","name":"Do I need to download an app to use Trynectar AI?","acceptedAnswer":{"@type":"Answer","text":"No. Trynectar AI runs entirely in the browser. The mobile app is optional and adds push notifications and faster load times. Threads sync across web and app instantly."}},
+{"@type":"Question","name":"Can I generate images of my AI companion?","acceptedAnswer":{"@type":"Answer","text":"Yes. Realistic, anime, and 2.5D models with full character consistency. NSFW image generation is unlocked on the free tier with a daily quota."}},
+{"@type":"Question","name":"Is Trynectar AI legit and safe?","acceptedAnswer":{"@type":"Answer","text":"Trynectar AI is a legitimate adult AI companion platform with 12,000+ active users, 4.8-star average rating, and a clear privacy policy. 18+ only. Not affiliated with trynectar.ai."}}
+]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Trynectar AI","url":"https://trynectar-ai.com/","speakable":{"@type":"SpeakableSpecification","cssSelector":[".hero h1",".hero p.lead",".sec-intro"]}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ImageObject","contentUrl":"https://trynectar-ai.com/img/og.webp","name":"Trynectar AI nectar ai companion","description":"Trynectar AI flagship companion Nova Cain — nectar ai engine"}</script>
+
+</body>
+</html>
